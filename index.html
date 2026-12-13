@@ -1,0 +1,76 @@
+<!--CIS135 Final Project Draft - How to Stay Safe Online by Joe Harrell-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--For mobile viewers, scales it correctly-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to Stay Safe Online</title>
+    <!--Preconnect speeds up the process of google fonts to load faster-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip link: first focusable control on the page -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="brand">
+            <!--Decorative shield. Took from an online tool, but hand typed it out-->
+            <!--aria-hidden="true" hides the shield from the screen readers because the site name is next to it-->
+            <svg class="shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z"/>
+                <path class="shield-check" d="M20 32l8 8 16-16" fill="none"/>
+            </svg>
+            <p class="site-name">How to Stay Safe Online</p>
+        </div>
+        <!--Navigation menu with the directory highlighting the current page-->
+        <nav class="main-nav" aria-label="Primary">
+            <ul>
+                <!--aria-current tells assistive tech which link is the current page-->
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="passwords.html">Passwords</a></li>
+                <li><a href="breach.html">Data Breaches</a></li>
+                <li><a href="mfa.html">MFA</a></li>
+                <li><a href="public.html">Public Places</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <h1>The 3-Step Plan for Your Online Security</h1>
+        <p class="intro">Social media, bank apps, and crypto accounts all need to follow these simple steps. Store a unique password for each account, find out if your email has already shown up in a breach, and use multi-factor authentication when you sign in.</p>
+        <section class="steps-section">
+            <h2>3 Steps to Follow to Secure Your Accounts</h2>
+            <div class="steps">
+                <article class="step">
+                    <p class="step-number">1</p>
+                    <h3>Use a password manager</h3>
+                    <p>A password manager keeps a long, unique password for every account. You remember one master password to access the manager. Reusing a password means one leaked password can open the rest of your accounts.</p>
+                    <p><a class="step-link" href="passwords.html">Learn about password managers</a></p>
+                </article>
+                <article class="step">
+                    <p class="step-number">2</p>
+                    <h3>Check for a data breach</h3>
+                    <p>Older emails used to create many accounts are more likely to show up in a data breach. Check the email only. Never type the password into a page you do not trust.</p>
+                    <p><a class="step-link" href="breach.html">Learn about data breaches</a></p>
+                </article>
+                <article class="step">
+                    <p class="step-number">3</p>
+                    <h3>Turn on MFA</h3>
+                    <p>Multi-factor authentication asks for a second proof after the password, usually a code from an authenticator app. Text msg codes work but an authenticator app is a more secure option. Turn it on for company and personal accounts and pair it with a long password from the password manager.</p>
+                    <p><a class="step-link" href="mfa.html">Learn about multi-factor authentication</a></p>
+                </article>
+            </div>
+        </section>
+        <section class="public-section">
+            <h2>Public Wi-Fi and Bluetooth</h2>
+            <p>Airport, cafe, and hotel Wi-Fi are shared networks. A VPN encrypts traffic between your device and a VPN server, making it <em>much harder</em> for attackers to snoop on your browsing. In a crowded place, turn Bluetooth off so your phone is not announcing itself to nearby devices.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Joe Harrell Final Project CIS135 Fall Semester</p>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+</html>

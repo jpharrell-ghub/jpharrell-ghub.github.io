@@ -1,0 +1,383 @@
+/* How to Stay Safe Online
+   Dark palette:
+   --background #101820, --surface #1a2430, --text #f5f7fa,
+   --muted #d5dee8, --accent #6ef3c5, --accent-ink #102018, --focus #ffd166
+   Fonts: Sora (headings), Atkinson Hyperlegible (body). */
+:root {
+    --bg: #101820;
+    --surface: #1a2430;
+    --text: #f5f7fa;
+    --muted: #d5dee8;
+    --accent: #6ef3c5;
+    --accent-ink: #102018;
+    --focus: #ffd166;
+}
+/* Universal selector - *is the universal */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Atkinson Hyperlegible", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+/* id selector */
+#main {
+    width: min(100% - 2rem, 70rem);
+    margin: 2rem auto 3rem;
+}
+/* Descendant selector */
+main p {
+    margin: 0.75rem auto 0;
+    max-width: 42rem;
+}
+h1,
+h2,
+h3,
+.site-name {
+    font-family: "Sora", sans-serif;
+    line-height: 1.25;
+    color: var(--text);
+}
+h1 {
+    margin: 0 auto 0.5rem;
+    max-width: 20ch;
+    font-size: 2.25rem;
+}
+h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+}
+.intro {
+    font-size: 1.2rem;
+}
+/* position: skip link sits off-screen until it receives focus */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    transform: translateY(-200%);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-family: "Sora", sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    z-index: 2;
+}
+.skip-link:focus {
+    transform: translateY(0);
+}
+/* :focus-visible so keyboard users see where they are */
+a:focus-visible,
+.skip-link:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+/* Descendant selector: links inside step cards */
+.step a {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.step a:hover {
+    text-decoration: underline;
+}
+/* Flexbox: header holds the brand and the nav */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    width: min(100% - 2rem, 70rem);
+    margin: 1rem auto 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+}
+/* float: shield sits beside the site name */
+.shield {
+    float: left;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 0.75rem 0.25rem 0;
+    fill: var(--accent);
+}
+.shield-check {
+    stroke: var(--accent-ink);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* clear the float so the nav cannot wrap into the icon */
+.brand::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+.site-name {
+    margin: 0.4rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+/* Flexbox: nav links in a row that can wrap */
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    color: var(--accent);
+    font-family: "Sora", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+/* :hover */
+.main-nav a:hover {
+    text-decoration: underline;
+}
+.main-nav a[aria-current="page"] {
+    color: var(--text);
+    border-bottom: 2px solid var(--accent);
+}
+
+.steps-section,
+.public-section {
+    margin-top: 2.75rem;
+    background-color: var(--surface);
+    padding: 1.75rem 1.5rem 2rem;
+    border-radius: 0.75rem;
+}
+/* CSS Grid: primary layout for the three steps */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    text-align: center;
+}
+/* class selector */
+.step {
+    background-color: var(--surface);
+    padding: 1.5rem 1.25rem 1.75rem;
+    border-radius: 0.75rem;
+}
+.step:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+}
+/* Descendant selector: step headings */
+.step h3 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.2rem;
+}
+.step p {
+    margin-top: 0.5rem;
+}
+.step-number {
+    margin: 0;
+    color: var(--accent);
+    font-family: "Sora", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+.site-footer {
+    width: min(100% - 2rem, 70rem);
+    margin: 0 auto 2rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+    text-align: center;
+}
+.site-footer p {
+    margin: 0.15rem 0;
+}
+
+/* Basic form styling */
+form {
+    max-width: 40rem;
+    margin: 1.5rem auto;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.4rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--muted);
+    font: inherit;
+}
+/* Password manager cards */
+.manager-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* Individual password manager cards */
+.manager-card {
+    background-color: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+/* Highlight manager names */
+.manager-card h3 {
+    color: var(--accent);
+}
+
+/* Style manager links */
+.manager-card a {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Improve table readability */
+table caption {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    text-align: left;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+}
+
+th, td {
+    border: 1px solid var(--muted);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--surface);
+    color: var(--accent);
+}
+.content-section {
+    margin-top: 2.5rem;
+}
+/* Additional information beneath table */
+.note {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-style: italic;
+}
+.check-link {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.check-link:hover {
+    text-decoration: underline;
+}
+
+.authenticator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.authenticator-card {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.authenticator-card h3 {
+    color: var(--accent);
+}
+/* Styles for the JavaScript grid/list toggle */
+.view-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.view-toggle button {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--muted);
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.view-toggle button:hover {
+    border-color: var(--accent);
+}
+
+/* The active button is highlighted */
+.view-toggle button[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+}
+
+/* List view: JS adds this class, cards stack in one column */
+.manager-grid.list-view {
+    grid-template-columns: 1fr;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Flexible images: never wider than their container, keep proportions */
+img {
+    max-width: 100%;
+    height: auto;
+}
+/*adjusts width and aspect ratio for youtube iframe*/
+iframe {
+    width: 100%;
+    max-width: 42rem;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+/* Mobile layout: stacks grids and shrinks the table */
+@media (max-width: 40rem) {
+    h1 {
+        font-size: 1.85rem;
+    }
+    .steps {
+        grid-template-columns: 1fr;
+    }
+    .manager-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    th, td {
+        padding: 0.45rem;
+    }
+    .authenticator-grid {
+        grid-template-columns: 1fr;
+    }
+}

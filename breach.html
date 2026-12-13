@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Data Breach Overview | How to Stay Safe Online</title>
+    <!--Preconnect speeds up the process of google fonts to load faster-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+
+        <div class="brand">
+            <!-- Decorative shield. Hidden from assistive tech because the site name is next to it. Pulled from site but hand typed-->
+            <svg class="shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z"/>
+                <path class="shield-check" d="M20 32l8 8 16-16" fill="none"/>
+            </svg>
+            <p class="site-name">How to Stay Safe Online</p>
+        </div>
+
+        <!--Navigation menu with the directory highlighting the current page-->
+        <nav class="main-nav" aria-label="Primary">
+            <ul>
+                <!--aria-current tells assistive tech which link is the current page-->
+                <li><a href="index.html">Home</a></li>
+                <li><a href="passwords.html">Passwords</a></li>
+                <li><a href="breach.html" aria-current="page">Data Breaches</a></li>
+                <li><a href="mfa.html">MFA</a></li>
+                <li><a href="public.html">Public Places</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main id="main">
+
+        <h1>Check for Data Breaches</h1>
+
+        <p class="intro">
+            Step 2 of protecting your online accounts is checking whether your personal information has been exposed in a data breach. Knowing where your information may
+            have been leaked can help you protect your accounts.
+        </p>
+
+        <!-- Section 1: Why data breaches matter -->
+        <section class="content-section">
+
+            <h2>Why Are Data Breaches Dangerous?</h2>
+
+            <p>
+                A data breach happens when personal or sensitive information is accessed or exposed by a hacker. This can happen when a company experiences a cyberattack or has a security weakness in its systems.
+            </p>
+
+            <p>
+                Exposed information can include email addresses, passwords, phone numbers, home addresses, and other personal details. Criminals may use this information to access accounts, impersonate someone, send convincing phishing messages, or attempt identity theft.
+            </p>
+
+            <p>
+                One major risk is password reuse. If you use the same password on multiple websites and one of those websites is breached, attackers may try that password on your other accounts.
+            </p>
+
+        </section>
+
+        <!-- Section 2: Check your email -->
+        <section class="content-section">
+
+            <h2>Check If Your Email Was Exposed</h2>
+
+            <p>
+                You can use a free website called Have I Been Pwned to check whether your email address has appeared in known data breaches.
+            </p>
+
+            <p>
+                Enter your email address on the website to see whether it appears in the breaches included in its database. The results may show which websites were affected and what types of information were exposed.
+            </p>
+
+            <p>
+                <a class="check-link" href="https://haveibeenpwned.com/">Check My Email</a>
+            </p>
+
+            <p class="note">
+                Never enter your account password into a breach checking website. Have I Been Pwned can check your email address without asking for your account password.
+            </p>
+
+        </section>
+
+        <!-- Section 3: What to do next -->
+        <section class="content-section">
+
+            <h2>What Should You Do If Your Email Is Found?</h2>
+
+            <p>
+                Finding your email address in a breach does not automatically mean someone has accessed your account. It means your information appeared in a known exposure and you should take steps to protect yourself.
+            </p>
+
+            <ul>
+                <li>
+                    Change the password for the affected account.
+                </li>
+                <li>
+                    Change that password anywhere else you reused it.
+                </li>
+                <li>
+                    Enable multi-factor authentication when available.
+                </li>
+                <li>
+                    Watch for suspicious emails and messages.
+                </li>
+                <li>
+                    Review your account for unfamiliar activity.
+                </li>
+                <li>
+                    Sign out of other active sessions if the affected website provides that option.
+                </li>
+            </ul>
+
+            <p>
+                Remember that checking your email is only one way to look for exposed information. Not every data breach is known or included in breach checking databases.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Joe Harrell Final Project CIS135 Fall Semester</p>
+        <p>&copy; 2026</p>
+    </footer>
+
+</body>
+</html>

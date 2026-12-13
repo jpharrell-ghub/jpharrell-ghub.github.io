@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Multi-factor Authentication Overview | How to Stay Safe Online</title>
+    <!--Preconnect speeds up the process of google fonts to load faster-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+
+        <div class="brand">
+            <!-- Decorative shield. Hidden from assistive tech because the site name is next to it. Pulled from site but hand typed-->
+            <svg class="shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z"/>
+                <path class="shield-check" d="M20 32l8 8 16-16" fill="none"/>
+            </svg>
+            <p class="site-name">How to Stay Safe Online</p>
+        </div>
+
+        <!--Navigation menu with the directory highlighting the current page-->
+        <nav class="main-nav" aria-label="Primary">
+            <ul>
+                <!--aria-current tells assistive tech which link is the current page-->
+                <li><a href="index.html">Home</a></li>
+                <li><a href="passwords.html">Passwords</a></li>
+                <li><a href="breach.html">Data Breaches</a></li>
+                <li><a href="mfa.html" aria-current="page">MFA</a></li>
+                <li><a href="public.html">Public Places</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main id="main">
+        <h1>Protect Your Accounts with MFA</h1>
+        <section class="content-section">
+            <h2>What Is Multi-Factor Authentication?</h2>
+            <img src="media/2fa.png" alt="2FA picture"></img>
+
+            <p>
+                Multi-factor authentication (MFA) adds another layer of security when signing into your online account, instead of relying only on your password.
+            </p>
+
+            <p>
+                For example, after entering your password, a website may ask you to enter a temporary code from an authenticator app on your phone. This makes it harder for someone to access your account even if they know your password.
+            </p>
+        </section>
+        <section class="content-section">
+            <h2>Why Use an Authenticator App?</h2>
+
+            <p>
+                Authenticator apps are a convenient way to add protection to your online accounts. Instead of receiving a verification code through a text message, the app generates a temporary code directly on your phone.
+            </p>
+
+            <p>
+                This helps reduce risks such as SIM-swapping attacks, where criminals attempt to take control of someone's phone number to intercept text messages.
+            </p>
+
+            <p>
+                Authenticator apps can also generate codes without an internet or cellular connection. Although they provide better protection than SMS codes in many situations, users should still be careful of phishing attempts and never share their verification codes.
+            </p>
+        </section>
+        <section class="content-section">
+            <h2>My Recommendations</h2>
+
+            <p>
+                There are several authenticator apps available that can help protect your online accounts. Two of my favorite options include Google Authenticator and Authy.
+            </p>
+
+            <div class="authenticator-grid">
+
+                <div class="authenticator-card">
+                    <h3>Google Authenticator</h3>
+
+                    <p>
+                        Google Authenticator is a simple app that generates temporary verification codes for your online accounts. It can work without an internet connection and offers account synchronization across devices.
+                    </p>
+
+                    <a href="https://support.google.com/accounts/answer/1066447"
+                    target="_blank" rel="noopener noreferrer">Learn More</a>
+                </div>
+
+                <div class="authenticator-card">
+                    <h3>Authy</h3>
+
+                    <p>
+                        Authy is another authenticator app that provides temporary verification codes. It offers encrypted backups to help users recover their accounts if they lose access to their phone.
+                    </p>
+
+                    <a href="https://www.authy.com/"
+                    target="_blank" rel="noopener noreferrer">Visit Authy</a>
+                </div>
+
+            </div>
+        </section>
+        <section class="content-section">
+            <h2>How to Set Up an Authenticator App</h2>
+
+            <p>
+                Most websites that support MFA allow users to enable it through their account security settings. The general setup process looks like this:
+            </p>
+
+            <ol>
+                <li>
+                    Download an authenticator app onto your phone.
+                </li>
+                <li>
+                    Open the security settings for the account you want to protect.
+                </li>
+                <li>
+                    Find the multi-factor authentication or two-step verification option.
+                </li>
+                <li>
+                    Choose the authenticator app option and scan the QR code with your phone.
+                </li>
+                <li>
+                    Enter the temporary code from the app to complete the setup.
+                </li>
+                <li>
+                    Save any recovery codes somewhere secure in case you lose access to your phone.
+                </li>
+            </ol>
+
+            <p class="note">
+                Never share your authenticator codes or setup QR codes with anyone. Store recovery codes somewhere safe and separate from your phone.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Joe Harrell Final Project CIS135 Fall Semester</p>
+        <p>&copy; 2026</p>
+    </footer>
+
+</body>
+</html>
