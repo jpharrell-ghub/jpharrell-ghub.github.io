@@ -1,94 +1,87 @@
 /* How to Stay Safe Online
    Dark palette:
-   --background #101820, --surface #1a2430, --text #f5f7fa,
-   --muted #d5dee8, --accent #6ef3c5, --accent-ink #102018, --focus #ffd166
-   Fonts: Sora (headings), Atkinson Hyperlegible (body). */
+   --bg #101820, --surface #1a2430, --text #f5f7fa, --accent #6ef3c5, 
+   Fonts: Sora (headings), Atkinson Hyperlegible (body).
+
+   FILE ORDER
+   1. Variables
+   2. Base typography and layout
+   3. Shared (header, nav, footer, focus styles)
+   4. Shared content styles
+   5. Home page (index.html)
+   6. Passwords page (passwords.html)
+   7. Data Breaches page (breach.html)
+   8. MFA page (mfa.html)
+   9. Public Places page (public.html)
+   10. Forms
+   11. Media queries */
+
+
+/*1. VARIABLES */
+
+/* Rubric: color scheme implemented with CSS variables, used site-wide */
 :root {
     --bg: #101820;
     --surface: #1a2430;
-    --text: #f5f7fa;
-    --muted: #d5dee8;
+    --text: #ffffff;
     --accent: #6ef3c5;
-    --accent-ink: #102018;
-    --focus: #ffd166;
+    --accent2: #7cc4ff;
 }
-/* Universal selector - *is the universal */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+
+/* 2. BASE TYPOGRAPHY AND LAYOUT */
+
+/* Element selector */
 body {
     margin: 0;
     background-color: var(--bg);
     color: var(--text);
     font-family: "Atkinson Hyperlegible", sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.2;
 }
+
 /* id selector */
 #main {
-    width: min(100% - 2rem, 70rem);
-    margin: 2rem auto 3rem;
+    width: min(100% - 1.5rem, 80rem);
+    margin: 1.5rem auto 1.5rem;
 }
+
 /* Descendant selector */
 main p {
-    margin: 0.75rem auto 0;
-    max-width: 42rem;
+    margin: 1rem auto 0;
+    max-width: 70rem;
 }
+
+/* Rubric: typography, Sora for headings */
 h1,
 h2,
 h3,
 .site-name {
     font-family: "Sora", sans-serif;
-    line-height: 1.25;
+    line-height: 1.5;
     color: var(--text);
 }
+
 h1 {
-    margin: 0 auto 0.5rem;
-    max-width: 20ch;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 60rem;
     font-size: 2.25rem;
+    text-align: center;
 }
+
 h2 {
     margin: 0 0 1.25rem;
     font-size: 1.5rem;
 }
+
 .intro {
     font-size: 1.2rem;
 }
-/* position: skip link sits off-screen until it receives focus */
-.skip-link {
-    position: absolute;
-    left: 1rem;
-    top: 1rem;
-    transform: translateY(-200%);
-    background-color: var(--accent);
-    color: var(--accent-ink);
-    font-family: "Sora", sans-serif;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.4rem;
-    z-index: 2;
-}
-.skip-link:focus {
-    transform: translateY(0);
-}
-/* :focus-visible so keyboard users see where they are */
-a:focus-visible,
-.skip-link:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-}
-/* Descendant selector: links inside step cards */
-.step a {
-    color: var(--accent);
-    font-weight: bold;
-}
 
-.step a:hover {
-    text-decoration: underline;
-}
+
+/* 3. SHARED (every page) */
+
 /* Flexbox: header holds the brand and the nav */
 .site-header {
     display: flex;
@@ -96,95 +89,127 @@ a:focus-visible,
     align-items: center;
     justify-content: space-between;
     gap: 1rem 1.5rem;
-    width: min(100% - 2rem, 70rem);
+    width: min(100% - 2rem, 60rem);
     margin: 1rem auto 0;
     padding: 1rem 1.25rem;
     background-color: var(--surface);
     border-radius: 0.75rem;
 }
+
 /* float: shield sits beside the site name */
 .shield {
     float: left;
     width: 2.5rem;
-    height: 2.5rem;
-    margin: 0 0.75rem 0.25rem 0;
-    fill: var(--accent);
+    height: 3rem;
+    margin: 0 0.75rem 1rem 0;
+    fill: var(--accent2);
 }
+
 .shield-check {
-    stroke: var(--accent-ink);
-    stroke-width: 6;
+    stroke: var(--bg);
+    stroke-width: 9;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* clear the float so the nav cannot wrap into the icon */
-.brand::after {
-    content: "";
-    display: table;
-    clear: both;
-}
+
 .site-name {
     margin: 0.4rem 0 0;
     font-size: 1.15rem;
     font-weight: 600;
 }
+
 /* Flexbox: nav links in a row that can wrap */
 .main-nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 1.15rem;
-    margin: 0;
-    padding: 0;
+    gap: 0rem 2rem;
     list-style: none;
 }
 
 .main-nav a {
     color: var(--accent);
     font-family: "Sora", sans-serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
 }
-/* :hover */
+/*Hover over each tab in site header*/
 .main-nav a:hover {
     text-decoration: underline;
 }
+
+/* Attribute selector: aria-current marks the page the visitor is on */
 .main-nav a[aria-current="page"] {
     color: var(--text);
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent2);
 }
 
-.steps-section,
-.public-section {
-    margin-top: 2.75rem;
+.site-footer {
+    width: min(100% - 2rem, 60rem);
+    margin: 0 auto 1rem;
+    padding: 1rem 1rem;
     background-color: var(--surface);
-    padding: 1.75rem 1.5rem 2rem;
-    border-radius: 0.75rem;
+    border-radius: 5rem;
+    text-align: center;
 }
+
+.site-footer p {
+    margin: 0 0;
+}
+
+
+/*4. SHARED CONTENT STYLES: Used on passwords, breach, mfa, and public pages */
+
+.content-section {
+    margin-top: 1rem;
+}
+
+
+
+/* 5. HOME PAGE (index.html)*/
+.steps-section {
+    margin-top: 2.5rem;
+}
+
 /* CSS Grid: primary layout for the three steps */
 .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1rem;
     text-align: center;
 }
+
 /* class selector */
 .step {
     background-color: var(--surface);
     padding: 1.5rem 1.25rem 1.75rem;
     border-radius: 0.75rem;
 }
+
+.manager-card:hover,
+.authenticator-card:hover,
 .step:hover {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent2);
     outline-offset: 0;
 }
+
 /* Descendant selector: step headings */
 .step h3 {
     margin: 0.35rem 0 0.5rem;
     font-size: 1.2rem;
 }
-.step p {
-    margin-top: 0.5rem;
+
+/* Descendant selector: links inside step cards */
+.step a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
 }
+
+.step a:hover {
+    text-decoration: underline;
+}
+
 .step-number {
     margin: 0;
     color: var(--accent);
@@ -192,19 +217,178 @@ a:focus-visible,
     font-size: 1.75rem;
     font-weight: 700;
 }
-.site-footer {
-    width: min(100% - 2rem, 70rem);
-    margin: 0 auto 2rem;
-    padding: 1rem 1.25rem;
+
+/* Public Wi-Fi summary box at the bottom of the home page */
+.public-section {
+    margin-top: 2rem;
     background-color: var(--surface);
-    border-radius: 0.75rem;
-    text-align: center;
-}
-.site-footer p {
-    margin: 0.15rem 0;
+    padding: 1rem 1rem 2rem;
+    border-radius: 1rem;
 }
 
-/* Basic form styling */
+.article {
+    color: var(--accent);
+    font-family: "Sora", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+/*Unsure why its not working*/
+.article a:hover {
+    text-decoration: underline;
+}
+
+
+
+/* 6. PASSWORDS PAGE (passwords.html)*/
+/* Rubric: HTML table styled with CSS.
+   WORK IN PROGRESS: check that the table does not overflow at 320px. */
+table caption {
+    color: var(--text);
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+}
+
+th, td {
+    border: 1px solid var(--text);
+    padding: 1rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--surface);
+    color: var(--accent);
+}
+
+/* Password manager cards use CSS Grid */
+.manager-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Individual password manager cards */
+.manager-card {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: .75rem;
+}
+
+/* Descendant selector: highlight manager names */
+.manager-card h3 {
+    color: var(--accent);
+}
+
+/* Descendant selector: style manager links */
+.manager-card a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.manager-card a:hover {
+    text-decoration: underline;
+}
+
+/* Styles for the JavaScript grid/list toggle (js/main.js) */
+.view-toggle {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.view-toggle button {
+    font: inherit;
+    padding: 1rem 1rem;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--accent2);
+    border-radius: 1rem;
+}
+
+.view-toggle button:hover {
+    border-color: var(--accent);
+}
+
+/* The active button is highlighted */
+.view-toggle button[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+}
+
+/* List view: JS adds this class, cards stack in one column */
+.manager-grid.list-view {
+    grid-template-columns: 1fr;
+    max-width: 70rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* 7. DATA BREACHES PAGE (breach.html) */
+/* Button-style link to Have I Been Pwned */
+.check-link {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--bg);
+    padding: 1rem 1rem;
+    border-radius: 3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.check-link:hover {
+    text-decoration: underline;
+}
+
+
+/* 8. MFA PAGE (mfa.html) */
+/* CSS Grid: two authenticator app cards side by side */
+.authenticator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.authenticator-card {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.authenticator-card h3 {
+    color: var(--accent);
+}
+
+.authenticator-card a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.authenticator-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* 9. PUBLIC PLACES PAGE (public.html)
+   Uses the shared content styles above.
+   Page-specific rules (media, extra components) go here. */
+
+
+/* 10. FORMS
+   Rubric: HTML form styled with CSS.
+   WORK IN PROGRESS: form not yet added to a page. */
+
 form {
     max-width: 40rem;
     margin: 1.5rem auto;
@@ -220,153 +404,42 @@ input, textarea {
     width: 100%;
     padding: 0.75rem;
     margin-top: 0.4rem;
+    background-color: var(--surface);
+    color: var(--text);
     border-radius: 0.4rem;
-    border: 1px solid var(--muted);
+    border: 1px solid var(--text);
     font: inherit;
 }
-/* Password manager cards */
-.manager-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-}
 
-/* Individual password manager cards */
-.manager-card {
-    background-color: var(--bg);
-    border: 1px solid var(--muted);
-    border-radius: 0.75rem;
-    padding: 1.25rem;
-}
-
-/* Highlight manager names */
-.manager-card h3 {
-    color: var(--accent);
-}
-
-/* Style manager links */
-.manager-card a {
-    color: var(--accent);
+form button {
+    font: inherit;
     font-weight: bold;
-}
-
-/* Improve table readability */
-table caption {
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    text-align: left;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem auto;
-}
-
-th, td {
-    border: 1px solid var(--muted);
-    padding: 0.75rem;
-    text-align: left;
-}
-
-th {
-    background-color: var(--surface);
-    color: var(--accent);
-}
-.content-section {
-    margin-top: 2.5rem;
-}
-/* Additional information beneath table */
-.note {
-    color: var(--muted);
-    font-size: 0.95rem;
-    font-style: italic;
-}
-.check-link {
-    display: inline-block;
     background-color: var(--accent);
-    color: var(--accent-ink);
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    font-weight: bold;
-    text-decoration: none;
+    color: var(--bg);
 }
-.check-link:hover {
+
+form button:hover {
     text-decoration: underline;
 }
 
-.authenticator-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin: 1.5rem 0;
-}
+/* 11. MEDIA QUERIES (keep last)
+   Rubric: responsive layout. Narrow screens stack the grids
+   into one column and shrink the table. */
 
-.authenticator-card {
-    background-color: var(--surface);
-    padding: 1.5rem;
-    border-radius: 8px;
-}
-
-.authenticator-card h3 {
-    color: var(--accent);
-}
-/* Styles for the JavaScript grid/list toggle */
-.view-toggle {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-}
-
-.view-toggle button {
-    font: inherit;
-    padding: 0.5rem 1rem;
-    background-color: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--muted);
-    border-radius: 0.4rem;
-    cursor: pointer;
-}
-
-.view-toggle button:hover {
-    border-color: var(--accent);
-}
-
-/* The active button is highlighted */
-.view-toggle button[aria-pressed="true"] {
-    background-color: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
-}
-
-/* List view: JS adds this class, cards stack in one column */
-.manager-grid.list-view {
-    grid-template-columns: 1fr;
-    max-width: 42rem;
-    margin-left: auto;
-    margin-right: auto;
-}
-/* Flexible images: never wider than their container, keep proportions */
-img {
-    max-width: 100%;
-    height: auto;
-}
-/*adjusts width and aspect ratio for youtube iframe*/
-iframe {
-    width: 100%;
-    max-width: 42rem;
-    aspect-ratio: 16 / 9;
-    border: 0;
-}
-/* Mobile layout: stacks grids and shrinks the table */
 @media (max-width: 40rem) {
     h1 {
         font-size: 1.85rem;
     }
+
     .steps {
         grid-template-columns: 1fr;
     }
+
     .manager-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .authenticator-grid {
         grid-template-columns: 1fr;
     }
 
@@ -376,8 +449,5 @@ iframe {
 
     th, td {
         padding: 0.45rem;
-    }
-    .authenticator-grid {
-        grid-template-columns: 1fr;
     }
 }

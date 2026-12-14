@@ -1,5 +1,5 @@
 
-   /* js for Passwords.html
+   /* js for passwords.html
    Feature: lets the visitor switch the password manager cards between
    a grid view and a list view. */
 
