@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Public Wi-Fi and Bluetooth Safety | How to Stay Safe Online</title>
+    <!--Preconnect speeds up the process of google fonts to load faster-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+
+        <div class="brand">
+            <!-- Decorative shield. Hidden from assistive tech because the site name is next to it. Pulled from site but hand typed-->
+            <svg class="shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z"/>
+                <path class="shield-check" d="M20 32l8 8 16-16" fill="none"/>
+            </svg>
+            <p class="site-name">How to Stay Safe Online</p>
+        </div>
+
+        <!--Navigation menu with the directory highlighting the current page-->
+        <nav class="main-nav" aria-label="Primary">
+            <ul>
+                <!--aria-current tells assistive tech which link is the current page-->
+                <li><a href="index.html">Home</a></li>
+                <li><a href="passwords.html">Passwords</a></li>
+                <li><a href="breach.html">Data Breaches</a></li>
+                <li><a href="mfa.html">MFA</a></li>
+                <li><a href="public.html" aria-current="page">Public Places</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main id="main">
+
+        <h1>Article: Stay Safe on Public Wi-Fi and Bluetooth</h1>
+        <!-- Section 1: Public Wi-Fi risks -->
+        <section class="content-section">
+
+            <h2>What Are the Risks of Public Wi-Fi?</h2>
+
+            <p>Public Wi-Fi networks allow people to connect to the internet without using their own cellular data. However, some public networks may not be properly secured, making them potential targets for cybercriminals. Attackers may create fake Wi-Fi networks that look like legitimate networks offered by a business. If someone connects to a fake network, their internet activity may be exposed or redirected through a malicious connection.</p>
+        </section>
+
+        <!-- Section 2: Public Wi-Fi safety tips -->
+        <section class="content-section">
+
+            <h2>How to Stay Safe on Public Wi-Fi</h2>
+
+            <ul>
+                <li>
+                    Verify the network name before connecting.
+                </li>
+                <li>
+                    Avoid accessing sensitive accounts or performing financial transactions on unfamiliar networks.
+                </li>
+                <li>
+                    Look for HTTPS websites when entering personal information.
+                </li>
+                <li>
+                    Keep your device's operating system and applications updated.
+                </li>
+                <li>
+                    Disable automatic Wi-Fi connections so your device does not join unknown networks.
+                </li>
+                <li>
+                    Consider using a trusted VPN when connecting to public networks.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 3: Bluetooth safety tips -->
+        <section class="contentbt-section">
+            <div class="content-text">
+
+                <h2>Bluetooth Security in Public Places</h2>
+
+                <p>Leaving Bluetooth discoverable in crowded public areas can increase the chance of unwanted connection requests or attempts to exploit your device. You can reduce these risks by turning Bluetooth off when you are not using it, keeping your phone/laptop/tablet updated, and avoiding pairing requests from devices you do not recognize.</p>
+            </div>
+            <img src="media/bluetooth.jpg" alt="bluetooth logo in pixelated form" width="500" height="500">
+
+        </section>
+
+        <!-- Rubric: HTML form (comment box), labels linked to inputs -->
+        <section class="content-section">
+
+            <h2>Leave a Comment</h2>
+
+            <p>Have a Wi-Fi or Bluetooth safety tip of your own? Share it below.</p>
+
+            <form action="#" method="post">
+
+                <label for="commenter-name">Name</label>
+                <input type="text" id="commenter-name" name="name">
+
+                <label for="comment-text">Your comment</label>
+                <textarea id="comment-text" name="comment" rows="5" required></textarea>
+
+                <button type="submit">Submit Comment</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-text">
+        <p>Joe Harrell Final Project CIS135 Fall Semester</p>
+        <p>&copy; 2026</p>
+        </div>
+            <!-- Decorative padlock icon. Taken from ChatGPT but wrote it out by hand. aria-hidden since it has no info for screen readers-->
+        <svg class="footer-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect x="12" y="28" width="40" height="28" rx="6"/>
+            <path class="lock-shackle" d="M22 28v-8a10 10 0 0 1 20 0v8" fill="none"/>
+        </svg>
+    </footer>
+
+</body>
+</html>
