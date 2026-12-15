@@ -1,14 +1,13 @@
 
    /* js for passwords.html
-   Feature: lets the visitor switch the password manager cards between
-   a grid view and a list view. */
+   Feature: lets the visitor switch the password manager cards between a grid view and a list view. */
 
 (function () {
     // Finds the elements. If any are missing, stop quietly so nothing else on the page breaks.
     const cardArea = document.querySelector(".manager-grid");
     const gridButton = document.getElementById("grid-btn");
     const listButton = document.getElementById("list-btn");
-//Safety feature, to not break the site if all cards are not on page - it does not show
+//Safety feature, to not break the site if all cards are not on page
     if (!cardArea || !gridButton || !listButton) {
         return;
     }

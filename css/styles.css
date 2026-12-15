@@ -1,9 +1,9 @@
 /* How to Stay Safe Online
    Dark palette:
-   --bg #101820, --surface #1a2430, --text #f5f7fa, --accent #6ef3c5, 
+   --bg #101820, --surface #1a2430, --text #f5f7fa, --accent #6ef3c5, --accent2 #7cc4ff
    Fonts: Sora (headings), Atkinson Hyperlegible (body).
 
-   FILE ORDER
+   FILE CSS ORDER
    1. Variables
    2. Base typography and layout
    3. Shared (header, nav, footer, focus styles)
@@ -12,9 +12,8 @@
    6. Passwords page (passwords.html)
    7. Data Breaches page (breach.html)
    8. MFA page (mfa.html)
-   9. Public Places page (public.html)
-   10. Forms
-   11. Media queries */
+   9. Forms
+   10. Media queries */
 
 
 /*1. VARIABLES */
@@ -37,7 +36,7 @@ body {
     color: var(--text);
     font-family: "Atkinson Hyperlegible", sans-serif;
     font-size: 1rem;
-    line-height: 1.2;
+    line-height: 1.5;
 }
 
 /* id selector */
@@ -48,7 +47,7 @@ body {
 
 /* Descendant selector */
 main p {
-    margin: 1rem auto 0;
+    margin: 1rem 0 0;
     max-width: 70rem;
 }
 
@@ -89,7 +88,7 @@ h2 {
     align-items: center;
     justify-content: space-between;
     gap: 1rem 1.5rem;
-    width: min(100% - 2rem, 60rem);
+    width: min(100% - 2rem, 80rem);
     margin: 1rem auto 0;
     padding: 1rem 1.25rem;
     background-color: var(--surface);
@@ -124,6 +123,8 @@ h2 {
     flex-wrap: wrap;
     gap: 0rem 2rem;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .main-nav a {
@@ -144,17 +145,39 @@ h2 {
     border-bottom: 2px solid var(--accent2);
 }
 
+/* Flexbox: footer text on the left, icon on the right */
 .site-footer {
-    width: min(100% - 2rem, 60rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100% - 2rem, 76rem);
     margin: 0 auto 1rem;
-    padding: 1rem 1rem;
+    padding: 1rem 2rem;
     background-color: var(--surface);
     border-radius: 5rem;
-    text-align: center;
+}
+
+.footer-text {
+    text-align: left;
 }
 
 .site-footer p {
-    margin: 0 0;
+    margin: 0;
+}
+
+.footer-icon {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    fill: var(--accent2);
+}
+
+.lock-shackle {
+    stroke: var(--accent2);
+    stroke-width: 6;
+    stroke-linecap: round;
 }
 
 
@@ -163,10 +186,33 @@ h2 {
 .content-section {
     margin-top: 1rem;
 }
+img {
+    max-width: 100%;
+    height: auto;
+}
 
 
 
-/* 5. HOME PAGE (index.html)*/
+/* 5. HOME PAGE (index.html), and more - flexbox styles combined into multiple pages*/
+
+/* text column on the left, image column on the right */
+.contentintro-section,
+.contentmfa-section,
+.contentbt-section,
+.intro-section {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+    align-items: center;
+}
+.contentintro-section img,
+.contentmfa-section img,
+.contentbt-section img,
+.intro-section img {
+    width: 100%;
+    border-radius: 0.75rem;
+}
+
 .steps-section {
     margin-top: 2.5rem;
 }
@@ -233,16 +279,15 @@ h2 {
     font-weight: 600;
     text-decoration: none;
 }
-/*Unsure why its not working*/
-.article a:hover {
+
+.article:hover {
     text-decoration: underline;
 }
 
 
 
 /* 6. PASSWORDS PAGE (passwords.html)*/
-/* Rubric: HTML table styled with CSS.
-   WORK IN PROGRESS: check that the table does not overflow at 320px. */
+/* Rubric: HTML table styled with CSS. */
 table caption {
     color: var(--text);
     margin-bottom: 1rem;
@@ -297,7 +342,7 @@ th {
     text-decoration: underline;
 }
 
-/* Styles for the JavaScript grid/list toggle (js/main.js) */
+/* Styles for the JavaScript grid/list toggle */
 .view-toggle {
     display: flex;
     gap: 1rem;
@@ -324,12 +369,19 @@ th {
     border-color: var(--accent);
 }
 
-/* List view: JS adds this class, cards stack in one column */
+/* List view: cards stack in one column */
 .manager-grid.list-view {
     grid-template-columns: 1fr;
     max-width: 70rem;
     margin-left: auto;
     margin-right: auto;
+}
+
+iframe {
+    width: 100%;
+    max-width: 42rem;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 
@@ -351,7 +403,7 @@ th {
 
 
 /* 8. MFA PAGE (mfa.html) */
-/* CSS Grid: two authenticator app cards side by side */
+/* two authenticator app cards side by side */
 .authenticator-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -379,19 +431,12 @@ th {
     text-decoration: underline;
 }
 
-
-/* 9. PUBLIC PLACES PAGE (public.html)
-   Uses the shared content styles above.
-   Page-specific rules (media, extra components) go here. */
-
-
-/* 10. FORMS
-   Rubric: HTML form styled with CSS.
-   WORK IN PROGRESS: form not yet added to a page. */
+/* 9. FORMS
+   Rubric: HTML form styled with CSS. */
 
 form {
     max-width: 40rem;
-    margin: 1.5rem auto;
+    margin: 1.5rem 0;
 }
 
 label {
@@ -416,13 +461,16 @@ form button {
     font-weight: bold;
     background-color: var(--accent);
     color: var(--bg);
+    border: 0;
+    padding: .5rem;
+    border-radius: 1rem;
 }
 
 form button:hover {
     text-decoration: underline;
 }
 
-/* 11. MEDIA QUERIES (keep last)
+/* 10. MEDIA QUERIES (keep last)
    Rubric: responsive layout. Narrow screens stack the grids
    into one column and shrink the table. */
 
@@ -449,5 +497,12 @@ form button:hover {
 
     th, td {
         padding: 0.45rem;
+    }
+
+    .intro-section,
+    .contentintro-section,
+    .contentmfa-section,
+    .contentbt-section {
+        grid-template-columns: 1fr;
     }
 }

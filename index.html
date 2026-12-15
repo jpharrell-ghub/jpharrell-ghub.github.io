@@ -1,5 +1,5 @@
-<!--CIS135 Final Project Draft - How to Stay Safe Online by Joe Harrell-->
 <!DOCTYPE html>
+<!--CIS135 Final Project - How to Stay Safe Online by Joe Harrell-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -37,7 +37,12 @@
     </header>
     <main id="main">
         <h1>How do you Stay Safe Online?</h1>
-        <p class="intro">From my personal research and experience I have done to better my own online security posture, these tips will help with the task of managing your online profiles. This can seem <i>exhausting,</i> but don't you think spending a few hours changing passwords and updating security options is better than having an account compromised? That can cost days of work, stress, and even financial loss to potentially not even get that account back, whether it is social media, banking accounts, crypto accounts, and more. These <strong> 3 steps </strong> will help everyone better their online security.</p>
+        <section class="intro-section">
+            <div class="intro-text">
+                <p class="intro">From my personal research and experience I have done to better my own online security posture, these tips will help with the task of managing your online profiles. This can seem <i>exhausting,</i> but don't you think spending a few hours changing passwords and updating security options is better than having an account compromised? That can cost days of work, stress, and even financial loss to potentially not even get that account back, whether it is social media, banking accounts, crypto accounts, and more. These <strong> 3 steps </strong> will help everyone better their online security.</p>
+            </div>
+                <img src="media/lockonboard.jpg" alt="Illuminated padlock on a motherboard" width="800" height="533">
+        </section>
         <section class="steps-section">
             <h2>Follow these 3 steps to check the security of your accounts!</h2>
             <div class="steps">
@@ -68,8 +73,15 @@
         </section>
     </main>
     <footer class="site-footer">
+        <div class="footer-text">
         <p>Joe Harrell Final Project CIS135 Fall Semester</p>
         <p>&copy; 2026</p>
+        </div>
+            <!-- Decorative padlock icon. Taken from ChatGPT but wrote it out by hand. aria-hidden since it has no info for screen readers-->
+        <svg class="footer-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect x="12" y="28" width="40" height="28" rx="6"/>
+            <path class="lock-shackle" d="M22 28v-8a10 10 0 0 1 20 0v8" fill="none"/>
+        </svg>
     </footer>
 </body>
 </html>

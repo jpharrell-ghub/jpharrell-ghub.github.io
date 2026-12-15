@@ -77,16 +77,19 @@
             </ul>
         </section>
 
-        <!-- Section 3: Bluetooth security -->
-        <section class="content-section">
+        <!-- Section 3: Bluetooth safety tips -->
+        <section class="contentbt-section">
+            <div class="content-text">
 
-            <h2>Bluetooth Security in Public Places</h2>
+                <h2>Bluetooth Security in Public Places</h2>
 
-            <p>Leaving Bluetooth discoverable in crowded public areas can increase the chance of unwanted connection requests or attempts to exploit your device. You can reduce these risks by turning Bluetooth off when you are not using it, keeping your phone/laptop/tablet updated, and avoiding pairing requests from devices you do not recognize.</p>
+                <p>Leaving Bluetooth discoverable in crowded public areas can increase the chance of unwanted connection requests or attempts to exploit your device. You can reduce these risks by turning Bluetooth off when you are not using it, keeping your phone/laptop/tablet updated, and avoiding pairing requests from devices you do not recognize.</p>
+            </div>
+            <img src="media/bluetooth.jpg" alt="bluetooth logo in pixelated form" width="500" height="500">
 
         </section>
 
-                <!-- Rubric: HTML form (comment box), labels linked to inputs -->
+        <!-- Rubric: HTML form (comment box), labels linked to inputs -->
         <section class="content-section">
 
             <h2>Leave a Comment</h2>
@@ -110,8 +113,15 @@
     </main>
 
     <footer class="site-footer">
+        <div class="footer-text">
         <p>Joe Harrell Final Project CIS135 Fall Semester</p>
         <p>&copy; 2026</p>
+        </div>
+            <!-- Decorative padlock icon. Taken from ChatGPT but wrote it out by hand. aria-hidden since it has no info for screen readers-->
+        <svg class="footer-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect x="12" y="28" width="40" height="28" rx="6"/>
+            <path class="lock-shackle" d="M22 28v-8a10 10 0 0 1 20 0v8" fill="none"/>
+        </svg>
     </footer>
 
 </body>
